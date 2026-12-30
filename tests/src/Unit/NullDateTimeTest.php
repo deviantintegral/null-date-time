@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(NullDateTime::class)]
 class NullDateTimeTest extends TestCase
 {
-    public function testFormat()
+    public function testFormat(): void
     {
         $this->assertSame('', (new NullDateTime())->format('U'));
     }
