@@ -42,8 +42,13 @@ jobs:
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
           restore-keys: ${{ runner.os }}-composer-
 
+      # composer.lock is resolved against the lowest supported PHP (config.platform).
+      # Drop the override and update so each PHP tests the versions it would really
+      # get, such as PHPUnit 13 on PHP 8.4+.
       - name: Install dependencies
-        run: composer install -n --prefer-dist
+        run: |
+          composer config --unset platform.php
+          composer update -n --prefer-dist
 
       - name: Create build directory
         run: mkdir -p build/logs

@@ -6,6 +6,10 @@
     ":preserveSemverRanges",
     "helpers:pinGitHubActionDigests"
   ],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true
+  },
   "customManagers": [
     {
       "customType": "regex",

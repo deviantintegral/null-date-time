@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(ConcreteDateTime::class)]
 class ConcreteDateTimeTest extends TestCase
 {
-    public function testFromString()
+    public function testFromString(): void
     {
         // Use proper timezone identifier instead of deprecated abbreviation 'PDT'
         $tz = new \DateTimeZone('America/Los_Angeles');
